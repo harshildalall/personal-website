@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vercel/
+.DS_Store
+.env*
+
+# Internal development files
+AGENTS.md
+CONTENT.md
+DESIGN.md
+TESTING.md
+design/
