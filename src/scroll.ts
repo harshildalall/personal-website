@@ -56,9 +56,21 @@ export function setupScroll(onActive: (id: string) => void) {
  window.addEventListener('resize', schedule);
  document.addEventListener('click', click);
  window.addEventListener('popstate', restore);
- if (media.matches && location.hash) navigate(location.hash, false);
+ if (location.hash) {
+  if (media.matches) navigate(location.hash, false);
+  else alignDesktopLink();
+ }
+ function alignDesktopLink() {
+  if (!media.matches) sections.find(section => '#' + section.id === location.hash)?.scrollIntoView({behavior:'instant'});
+ }
+ // Browser scroll restoration can override the initial fragment during reload.
+ let alignFrame = 0;
+ const afterShow = () => { alignFrame = requestAnimationFrame(alignDesktopLink); };
+ window.addEventListener('pageshow', afterShow, {once:true});
  update();
  return () => {
+  window.removeEventListener('pageshow', afterShow);
+  cancelAnimationFrame(alignFrame);
   cancelAnimationFrame(frame);
   main.removeEventListener('scroll', schedule);
   window.removeEventListener('scroll', schedule);

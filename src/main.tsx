@@ -1,3 +1,4 @@
+import { ProjectCard, projects } from './ProjectCard';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { sections, work, leadership, contact, type Section, type Experience } from './content';
@@ -5,10 +6,13 @@ import './styles.css';
 import { setupScroll } from './scroll';
 const id = (s: Section) => s.toLowerCase();
 function ExperienceCard({item}: {item: Experience}) {
- return <a className="experience glass" href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`${item.company} — ${item.role}, ${item.date}${item.description ? `, ${item.description}` : ''} (opens in a new tab)`}>
+ const contents = <>
   <span className="logo-tile"><img src={`/images/logos/${item.logo}`} alt="" width="48" height="48" /></span>
   <div className="experience-copy"><h3>{item.company} <span className="role">— {item.role}</span></h3>{item.description && <p>{item.description}</p>}</div><span className="year"><span className="date-full">{item.date}</span><span className="date-short">{item.year}</span></span>
- </a>;
+ </>;
+ const project = projects[item.company];
+ if (project) return <ProjectCard item={item} project={project}>{contents}</ProjectCard>;
+ return <a className="experience glass" href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`${item.company} — ${item.role}, ${item.date}${item.description ? `, ${item.description}` : ''} (opens in a new tab)`}>{contents} </a>;
 }
 function ContactIcon({name}: {name: typeof contact[number]['icon']}) {
  if(name==='email') return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>;
